@@ -66,7 +66,7 @@ type HostZone struct {
 	LastRedemptionRate    string              `json:"LastRedemptionRate"`
 	RedemptionRate        string              `json:"RedemptionRate"`
 	Address               string              `json:"address"`
-	Bech32prefix          string              `json:"bech32pref ix"`
+	Bech32prefix          string              `json:"bech32prefix"`
 	ChainID               string              `json:"chainId"`
 	ConnectionID          string              `json:"connectionId"`
 	DelegationAccount     HostZoneAccount     `json:"delegationAccount"`
