@@ -24,7 +24,7 @@ In our "Relaying Packets Across Chains" example, we set up the relayer to relay 
     $ rly transact link my_demo_path
     ```
 
-    This is a triplewammy, it creates a `client`, `connection`, and `channel` all in one command. 
+    This is a triple whammy, it creates a `client`, `connection`, and `channel` all in one command. 
 
     If you would like more control, you can run each command individually:
 
