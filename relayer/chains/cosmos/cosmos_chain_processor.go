@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"math/big"
+	"strings"
 	"time"
 
 	"github.com/avast/retry-go/v4"
@@ -567,10 +568,19 @@ func (ccp *CosmosChainProcessor) CurrentRelayerBalance(ctx context.Context) erro
 			gasPrice = dynamicFee
 		}
 
-		gp, err := sdk.ParseDecCoins(gasPrice)
-		if err != nil {
-			return fmt.Errorf("failed to parse gas prices: %w", err)
+		var gp sdk.DecCoins
+		for _, coinStr := range strings.Split(gasPrice, ",") {
+			coinStr = strings.TrimSpace(coinStr)
+			if coinStr == "" {
+				continue
+			}
+			coin, err := sdk.ParseDecCoin(coinStr)
+			if err != nil {
+				return fmt.Errorf("failed to parse gas prices: %w", err)
+			}
+			gp = append(gp, coin)
 		}
+
 		ccp.parsedGasPrices = &gp
 	}
 
